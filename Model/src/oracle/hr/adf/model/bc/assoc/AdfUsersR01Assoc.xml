@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="windows-1256" ?>
+<!DOCTYPE Association SYSTEM "jbo_03_01.dtd">
+<!---->
+<Association
+  xmlns="http://xmlns.oracle.com/bc4j"
+  Name="AdfUsersR01Assoc"
+  Version="12.1.3.10.8"
+  InheritPersonalization="merge">
+  <DesignTime>
+    <Attr Name="_isCodegen" Value="true"/>
+  </DesignTime>
+  <AssociationEnd
+    Name="AdfRoles"
+    Cardinality="1"
+    Source="true"
+    Owner="oracle.hr.adf.model.bc.entity.AdfRolesEO">
+    <DesignTime>
+      <Attr Name="_aggregation" Value="0"/>
+      <Attr Name="_finderName" Value="AdfRoles"/>
+      <Attr Name="_foreignKey" Value="oracle.hr.adf.model.bc.entity.AdfRolesEO.RolesPk"/>
+      <Attr Name="_isUpdateable" Value="true"/>
+    </DesignTime>
+    <AttrArray Name="Attributes">
+      <Item Value="oracle.hr.adf.model.bc.entity.AdfRolesEO.RoleId"/>
+    </AttrArray>
+  </AssociationEnd>
+  <AssociationEnd
+    Name="AdfUsers"
+    Cardinality="-1"
+    Owner="oracle.hr.adf.model.bc.entity.AdfUsersEO">
+    <DesignTime>
+      <Attr Name="_aggregation" Value="0"/>
+      <Attr Name="_finderName" Value="AdfUsers"/>
+      <Attr Name="_foreignKey" Value="oracle.hr.adf.model.bc.entity.AdfUsersEO.AdfUsersR01"/>
+      <Attr Name="_isUpdateable" Value="true"/>
+    </DesignTime>
+    <AttrArray Name="Attributes">
+      <Item Value="oracle.hr.adf.model.bc.entity.AdfUsersEO.RoleId"/>
+    </AttrArray>
+  </AssociationEnd>
+</Association>

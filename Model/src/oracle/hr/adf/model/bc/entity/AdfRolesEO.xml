@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="windows-1256" ?>
+<!DOCTYPE Entity SYSTEM "jbo_03_01.dtd">
+<!---->
+<Entity
+  xmlns="http://xmlns.oracle.com/bc4j"
+  Name="AdfRolesEO"
+  Version="12.1.3.10.8"
+  InheritPersonalization="merge"
+  DBObjectType="table"
+  DBObjectName="ADF_ROLES"
+  AliasName="AdfRolesEO"
+  BindingStyle="OracleName">
+  <Attribute
+    Name="RoleId"
+    IsNotNull="true"
+    ColumnName="ROLE_ID"
+    SQLType="NUMERIC"
+    Type="oracle.jbo.domain.Number"
+    ColumnType="NUMBER"
+    TableName="ADF_ROLES"
+    PrimaryKey="true"/>
+  <Attribute
+    Name="RoleName"
+    Precision="100"
+    ColumnName="ROLE_NAME"
+    SQLType="VARCHAR"
+    Type="java.lang.String"
+    ColumnType="VARCHAR2"
+    TableName="ADF_ROLES">
+    <DesignTime>
+      <Attr Name="_DisplaySize" Value="100"/>
+    </DesignTime>
+  </Attribute>
+  <Attribute
+    Name="RoleDesc"
+    Precision="100"
+    ColumnName="ROLE_DESC"
+    SQLType="VARCHAR"
+    Type="java.lang.String"
+    ColumnType="VARCHAR2"
+    TableName="ADF_ROLES">
+    <DesignTime>
+      <Attr Name="_DisplaySize" Value="100"/>
+    </DesignTime>
+  </Attribute>
+  <Attribute
+    Name="QueryAllowed"
+    Precision="1"
+    ColumnName="QUERY_ALLOWED"
+    SQLType="VARCHAR"
+    Type="java.lang.String"
+    ColumnType="VARCHAR2"
+    TableName="ADF_ROLES">
+    <DesignTime>
+      <Attr Name="_DisplaySize" Value="1"/>
+    </DesignTime>
+  </Attribute>
+  <Attribute
+    Name="InsertAllowed"
+    Precision="1"
+    ColumnName="INSERT_ALLOWED"
+    SQLType="VARCHAR"
+    Type="java.lang.String"
+    ColumnType="VARCHAR2"
+    TableName="ADF_ROLES">
+    <DesignTime>
+      <Attr Name="_DisplaySize" Value="1"/>
+    </DesignTime>
+  </Attribute>
+  <Attribute
+    Name="UpdateAllowed"
+    Precision="1"
+    ColumnName="UPDATE_ALLOWED"
+    SQLType="VARCHAR"
+    Type="java.lang.String"
+    ColumnType="VARCHAR2"
+    TableName="ADF_ROLES">
+    <DesignTime>
+      <Attr Name="_DisplaySize" Value="1"/>
+    </DesignTime>
+  </Attribute>
+  <Attribute
+    Name="DeleteAllowed"
+    Precision="1"
+    ColumnName="DELETE_ALLOWED"
+    SQLType="VARCHAR"
+    Type="java.lang.String"
+    ColumnType="VARCHAR2"
+    TableName="ADF_ROLES">
+    <DesignTime>
+      <Attr Name="_DisplaySize" Value="1"/>
+    </DesignTime>
+  </Attribute>
+  <AccessorAttribute
+    Name="AdfUsers"
+    Association="oracle.hr.adf.model.bc.assoc.AdfUsersR01Assoc"
+    AssociationEnd="oracle.hr.adf.model.bc.assoc.AdfUsersR01Assoc.AdfUsers"
+    AssociationOtherEnd="oracle.hr.adf.model.bc.assoc.AdfUsersR01Assoc.AdfRoles"
+    Type="oracle.jbo.RowIterator"
+    IsUpdateable="false"/>
+  <Key
+    Name="RolesPk"
+    PrimaryKey="true">
+    <DesignTime>
+      <Attr Name="_DBObjectName" Value="ROLES_PK"/>
+    </DesignTime>
+    <AttrArray Name="Attributes">
+      <Item Value="oracle.hr.adf.model.bc.entity.AdfRolesEO.RoleId"/>
+    </AttrArray>
+  </Key>
+</Entity>

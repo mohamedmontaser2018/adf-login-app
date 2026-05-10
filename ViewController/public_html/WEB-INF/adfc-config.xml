@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="windows-1256" ?>
+<adfc-config xmlns="http://xmlns.oracle.com/adf/controller" version="1.2">
+  <view id="Login">
+    <page>/Login.jsf</page>
+  </view>
+  <task-flow-call id="Home-BTF">
+    <task-flow-reference>
+      <document>/WEB-INF/taskflows/Home-BTF.xml</document>
+      <id>Home-BTF</id>
+    </task-flow-reference>
+  </task-flow-call>
+  <control-flow-rule id="__1">
+    <from-activity-id>Login</from-activity-id>
+    <control-flow-case id="__2">
+      <from-outcome>Home-BTF</from-outcome>
+      <to-activity-id>Home-BTF</to-activity-id>
+    </control-flow-case>
+  </control-flow-rule>
+  <managed-bean id="__3">
+    <managed-bean-name>LoginBean</managed-bean-name>
+    <managed-bean-class>oracle.hr.adf.beans.LoginBean</managed-bean-class>
+    <managed-bean-scope>session</managed-bean-scope>
+  </managed-bean>
+</adfc-config>

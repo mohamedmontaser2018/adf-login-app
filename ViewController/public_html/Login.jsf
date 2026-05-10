@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE html>
+<f:view xmlns:f="http://java.sun.com/jsf/core" xmlns:af="http://xmlns.oracle.com/adf/faces/rich">
+    <af:document title="Login.jsf" id="d1">
+        <af:form id="f1">
+            
+      <af:panelGridLayout id="pgl1">
+                <af:gridRow height="30%" id="gr2">
+                    <af:gridCell halign="stretch" valign="stretch" columnSpan="3" id="gc5">
+                        <!-- Header -->
+                    </af:gridCell>
+                </af:gridRow>
+                <af:gridRow height="40%" id="gr1">
+                    <af:gridCell width="25%" halign="stretch" valign="stretch" id="gc3">
+                        <!-- Left -->
+                    </af:gridCell>
+                    <af:gridCell width="50%" halign="stretch" valign="stretch" id="gc2">
+                        <!-- Content -->
+                        <af:panelBox id="pb2"
+                                     showDisclosure="false">
+                            <f:facet name="toolbar"/>
+                            <af:panelBox text="Login" id="pb1" showDisclosure="false">
+                                <f:facet name="toolbar"/>
+                                <af:panelGridLayout id="pgl2">
+                                    <af:gridRow marginTop="5px" height="100%" marginBottom="5px" id="gr4">
+                                        <af:gridCell marginStart="5px" width="100%" marginEnd="5px" id="gc6"
+                                                     halign="center" valign="middle">
+                                            <af:panelFormLayout id="pfl1">
+                                                <f:facet name="footer"/>
+                                                <af:inputText label="User Name" id="it1" value="#{LoginBean.userName}"/>
+                                                <af:inputText label="Password" id="it2"
+                                                         secret="true" value="#{LoginBean.password}"/>
+                                                <af:button text="Login" id="b1" action="#{LoginBean.validateLogin}"/>
+                                            </af:panelFormLayout>
+                                        </af:gridCell>
+                                    </af:gridRow>
+                                </af:panelGridLayout>
+                            </af:panelBox>
+                        </af:panelBox>
+                    </af:gridCell>
+                    <af:gridCell width="25%" halign="stretch" valign="stretch" id="gc4">
+                        <!-- Right -->
+                    </af:gridCell>
+                </af:gridRow>
+                <af:gridRow height="30%" id="gr3">
+                    <af:gridCell halign="stretch" valign="stretch" columnSpan="3" id="gc1">
+                        <!-- Footer -->
+                    </af:gridCell>
+                </af:gridRow>
+            </af:panelGridLayout>      
+            
+            
+            
+        </af:form>
+    </af:document>
+</f:view>

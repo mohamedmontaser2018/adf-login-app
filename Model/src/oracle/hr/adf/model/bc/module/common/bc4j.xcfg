@@ -1,0 +1,25 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<BC4JConfig version="11.1" xmlns="http://xmlns.oracle.com/bc4j/configuration">
+   <AppModuleConfigBag ApplicationName="oracle.hr.adf.model.bc.module.SecurityAppModuleAM">
+      <AppModuleConfig name="SecurityAppModuleAMLocal" ApplicationName="oracle.hr.adf.model.bc.module.SecurityAppModuleAM" DeployPlatform="LOCAL" jbo.project="oracle.hr.adf.model.Model">
+         <Security AppModuleJndiName="oracle.hr.adf.model.bc.module.SecurityAppModuleAM"/>
+         <Custom ns0:JDBCDataSource="java:comp/env/jdbc/HRConnDS" xmlns:ns0="http://xmlns.oracle.com/bc4j/configuration"/>
+      </AppModuleConfig>
+      <AppModuleConfig name="SecurityAppModuleAMShared" ApplicationName="oracle.hr.adf.model.bc.module.SecurityAppModuleAM" DeployPlatform="LOCAL" jbo.project="oracle.hr.adf.model.Model">
+         <AM-Pooling jbo.ampool.maxpoolsize="1" jbo.ampool.isuseexclusive="false"/>
+         <Security AppModuleJndiName="oracle.hr.adf.model.bc.module.SecurityAppModuleAM"/>
+         <Custom ns0:JDBCDataSource="java:comp/env/jdbc/HRConnDS" xmlns:ns0="http://xmlns.oracle.com/bc4j/configuration"/>
+      </AppModuleConfig>
+   </AppModuleConfigBag>
+   <AppModuleConfigBag ApplicationName="oracle.hr.adf.model.bc.module.HRAppModuleAM">
+      <AppModuleConfig name="HRAppModuleAMLocal" ApplicationName="oracle.hr.adf.model.bc.module.HRAppModuleAM" DeployPlatform="LOCAL" jbo.project="oracle.hr.adf.model.Model">
+         <Security AppModuleJndiName="oracle.hr.adf.model.bc.module.HRAppModuleAM"/>
+         <Custom ns0:JDBCDataSource="java:comp/env/jdbc/HRConnDS" xmlns:ns0="http://xmlns.oracle.com/bc4j/configuration"/>
+      </AppModuleConfig>
+      <AppModuleConfig name="HRAppModuleAMShared" ApplicationName="oracle.hr.adf.model.bc.module.HRAppModuleAM" DeployPlatform="LOCAL" jbo.project="oracle.hr.adf.model.Model">
+         <AM-Pooling jbo.ampool.maxpoolsize="1" jbo.ampool.isuseexclusive="false"/>
+         <Security AppModuleJndiName="oracle.hr.adf.model.bc.module.HRAppModuleAM"/>
+         <Custom ns0:JDBCDataSource="java:comp/env/jdbc/HRConnDS" xmlns:ns0="http://xmlns.oracle.com/bc4j/configuration"/>
+      </AppModuleConfig>
+   </AppModuleConfigBag>
+</BC4JConfig>

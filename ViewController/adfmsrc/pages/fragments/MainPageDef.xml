@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<pageDefinition xmlns="http://xmlns.oracle.com/adfm/uimodel" version="12.1.3.10.8" id="MainPageDef"
+                Package="pages.fragments">
+  <parameters/>
+  <executables>
+    <variableIterator id="variables"/>
+    <iterator Binds="Departments1" RangeSize="25" DataControl="HRAppModuleAMDataControl" id="Departments1Iterator"/>
+    <iterator Binds="Employees3" RangeSize="1" DataControl="HRAppModuleAMDataControl" id="Employees3Iterator"/>
+  </executables>
+  <bindings>
+    <attributeValues IterBinding="Departments1Iterator" id="DepartmentId">
+      <AttrNames>
+        <Item Value="DepartmentId"/>
+      </AttrNames>
+    </attributeValues>
+    <attributeValues IterBinding="Departments1Iterator" id="DepartmentName">
+      <AttrNames>
+        <Item Value="DepartmentName"/>
+      </AttrNames>
+    </attributeValues>
+    <attributeValues IterBinding="Departments1Iterator" id="ManagerId">
+      <AttrNames>
+        <Item Value="ManagerId"/>
+      </AttrNames>
+    </attributeValues>
+    <attributeValues IterBinding="Departments1Iterator" id="LocationId">
+      <AttrNames>
+        <Item Value="LocationId"/>
+      </AttrNames>
+    </attributeValues>
+    <attributeValues IterBinding="Employees3Iterator" id="EmployeeId">
+      <AttrNames>
+        <Item Value="EmployeeId"/>
+      </AttrNames>
+    </attributeValues>
+    <attributeValues IterBinding="Employees3Iterator" id="FirstName">
+      <AttrNames>
+        <Item Value="FirstName"/>
+      </AttrNames>
+    </attributeValues>
+    <attributeValues IterBinding="Employees3Iterator" id="LastName">
+      <AttrNames>
+        <Item Value="LastName"/>
+      </AttrNames>
+    </attributeValues>
+    <attributeValues IterBinding="Employees3Iterator" id="JobId">
+      <AttrNames>
+        <Item Value="JobId"/>
+      </AttrNames>
+    </attributeValues>
+    <attributeValues IterBinding="Employees3Iterator" id="Salary">
+      <AttrNames>
+        <Item Value="Salary"/>
+      </AttrNames>
+    </attributeValues>
+    <attributeValues IterBinding="Employees3Iterator" id="DepartmentId1">
+      <AttrNames>
+        <Item Value="DepartmentId"/>
+      </AttrNames>
+    </attributeValues>
+    <action IterBinding="Employees3Iterator" id="First" RequiresUpdateModel="true" Action="first"/>
+    <action IterBinding="Employees3Iterator" id="Previous" RequiresUpdateModel="true" Action="previous"/>
+    <action IterBinding="Employees3Iterator" id="Next" RequiresUpdateModel="true" Action="next"/>
+    <action IterBinding="Employees3Iterator" id="Last" RequiresUpdateModel="true" Action="last"/>
+    <tree IterBinding="Employees3Iterator" id="Employees3" ChangeEventPolicy="ppr">
+      <nodeDefinition DefName="oracle.hr.adf.model.bc.uiview.EmployeesVO" Name="Employees3">
+        <AttrNames>
+          <Item Value="Salary"/>
+          <Item Value="LastName"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+    <attributeValues IterBinding="Employees3Iterator" id="Salary12">
+      <AttrNames>
+        <Item Value="Salary"/>
+      </AttrNames>
+    </attributeValues>
+    <attributeValues IterBinding="Employees3Iterator" id="Salary1">
+      <AttrNames>
+        <Item Value="Salary"/>
+      </AttrNames>
+    </attributeValues>
+    <tree IterBinding="Departments1Iterator" id="Departments1">
+      <nodeDefinition DefName="oracle.hr.adf.model.bc.uiview.DepartmentsVO" Name="Departments10">
+        <AttrNames>
+          <Item Value="DepartmentId"/>
+          <Item Value="DepartmentName"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+    <attributeValues IterBinding="Employees3Iterator" id="EmployeeImage">
+      <AttrNames>
+        <Item Value="EmployeeImage"/>
+      </AttrNames>
+    </attributeValues>
+    <attributeValues IterBinding="Employees3Iterator" id="EmployeecvPath">
+      <AttrNames>
+        <Item Value="EmployeecvPath"/>
+      </AttrNames>
+    </attributeValues>
+    <methodAction id="callStoredProc" RequiresUpdateModel="true" Action="invokeMethod" MethodName="callStoredProc"
+                  IsViewObjectMethod="false" DataControl="HRAppModuleAMDataControl"
+                  InstanceName="data.HRAppModuleAMDataControl.dataProvider"
+                  ReturnName="data.HRAppModuleAMDataControl.methodResults.callStoredProc_HRAppModuleAMDataControl_dataProvider_callStoredProc_result">
+      <NamedData NDName="empId" NDValue="#{bindings.EmployeeId.inputValue}" NDType="oracle.jbo.domain.Number"/>
+    </methodAction>
+  </bindings>
+</pageDefinition>

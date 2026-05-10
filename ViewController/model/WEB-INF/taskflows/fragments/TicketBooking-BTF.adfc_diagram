@@ -1,0 +1,51 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<SDM>
+   <OverallProperties
+      id="OverallProperties1"/>
+   <View
+      id="View2">
+      <property
+         name="activityId">ChoosePassenger</property>
+      <property
+         name="start">true</property>
+      <property
+         name="page">/pages/fragments/ChoosePassenger.jsff</property>
+      <property
+         name="description">&lt;html>&lt;p>&lt;b>ChoosePassenger&lt;/b> (Default Activity)&lt;/p>&lt;p>Activity Type:  View&lt;/p></property>
+      <property
+         name="trainStop">true</property>
+      <property
+         name="exceptionHandler">false</property>
+      <property
+         name="y">143.59766</property>
+      <property
+         name="pageFragment">true</property>
+      <property
+         name="x">139.0</property>
+   </View>
+   <View
+      id="View3">
+      <property
+         name="activityId">MakeTicket</property>
+      <property
+         name="description">&lt;html>&lt;p>&lt;b>MakeTicket&lt;/b>&lt;/p>&lt;p>Activity Type:  View&lt;/p></property>
+      <property
+         name="trainStop">true</property>
+      <property
+         name="exceptionHandler">false</property>
+      <property
+         name="y">304.59766</property>
+      <property
+         name="x">280.0</property>
+      <property
+         name="pageFragment">true</property>
+   </View>
+   <TrainFlow
+      islink="true"
+      id="TrainFlow4"
+      from="View2"
+      to="View3">
+      <property
+         name="sdm:polyPoints">B50,139.0,197.59766,239.0,304.24707,L50</property>
+   </TrainFlow>
+</SDM>

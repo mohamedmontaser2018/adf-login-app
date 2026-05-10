@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="windows-1256" ?>
+<!DOCTYPE AppModule SYSTEM "jbo_03_01.dtd">
+<!---->
+<AppModule
+  xmlns="http://xmlns.oracle.com/bc4j"
+  Name="HRAppModuleAM"
+  Version="12.1.3.10.8"
+  InheritPersonalization="merge"
+  ClearCacheOnRollback="true"
+  ComponentClass="oracle.hr.adf.model.bc.module.HRAppModuleAMImpl"
+  ComponentInterface="oracle.hr.adf.model.bc.module.common.HRAppModuleAM">
+  <DesignTime>
+    <Attr Name="_isCodegen" Value="true"/>
+  </DesignTime>
+  <ViewUsage
+    Name="Departments1"
+    ViewObjectName="oracle.hr.adf.model.bc.uiview.DepartmentsVO"/>
+  <ViewUsage
+    Name="Employees1"
+    ViewObjectName="oracle.hr.adf.model.bc.uiview.EmployeesVO"/>
+  <ViewUsage
+    Name="Departments2"
+    ViewObjectName="oracle.hr.adf.model.bc.uiview.DepartmentsVO"/>
+  <ViewUsage
+    Name="Employees2"
+    ViewObjectName="oracle.hr.adf.model.bc.uiview.EmployeesVO"/>
+  <ViewUsage
+    Name="Employees3"
+    ViewObjectName="oracle.hr.adf.model.bc.uiview.EmployeesVO"/>
+  <ViewLinkUsage
+    Name="DeptMgrFkvuLink1"
+    ViewLinkObjectName="oracle.hr.adf.model.bc.vulink.DeptMgrFkvuLink"
+    SrcViewUsageName="oracle.hr.adf.model.bc.module.HRAppModuleAM.Employees1"
+    DstViewUsageName="oracle.hr.adf.model.bc.module.HRAppModuleAM.Departments2"
+    Reversed="false"/>
+  <ViewLinkUsage
+    Name="EmpManagerFkvuLink1"
+    ViewLinkObjectName="oracle.hr.adf.model.bc.vulink.EmpManagerFkvuLink"
+    SrcViewUsageName="oracle.hr.adf.model.bc.module.HRAppModuleAM.Employees1"
+    DstViewUsageName="oracle.hr.adf.model.bc.module.HRAppModuleAM.Employees2"
+    Reversed="false"/>
+  <ViewLinkUsage
+    Name="EmpDeptFkvuLink1"
+    ViewLinkObjectName="oracle.hr.adf.model.bc.vulink.EmpDeptFkvuLink"
+    SrcViewUsageName="oracle.hr.adf.model.bc.module.HRAppModuleAM.Departments1"
+    DstViewUsageName="oracle.hr.adf.model.bc.module.HRAppModuleAM.Employees3"
+    Reversed="false"/>
+  <ClientInterface
+    Name="__clientInterface">
+    <Method
+      Name="callStoredProc"
+      MethodName="callStoredProc">
+      <Return
+        Name="_return_type_"
+        Type="void"/>
+      <Parameter
+        Name="empId"
+        Type="oracle.jbo.domain.Number"/>
+    </Method>
+    <Method
+      Name="callStoredFunction"
+      MethodName="callStoredFunction">
+      <Return
+        Name="_return_type_"
+        Type="void"/>
+    </Method>
+  </ClientInterface>
+</AppModule>

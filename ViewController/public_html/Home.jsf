@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE html>
+<f:view xmlns:f="http://java.sun.com/jsf/core" xmlns:af="http://xmlns.oracle.com/adf/faces/rich"
+        locale="#{LocaleBean.locale}">
+    <af:document title="Home.jsf" id="d1">
+        <af:form id="f1" usesUpload="true">
+            <af:panelGridLayout id="pgl1">
+                <af:gridRow height="50px" id="gr1">
+                    <af:gridCell width="100%" halign="stretch" valign="stretch" id="gc2">
+                        <!-- Header -->
+                    </af:gridCell>
+                </af:gridRow>
+                <af:gridRow id="gr3" height="50px">
+                    <af:gridCell id="gc3" width="100%" halign="stretch" valign="stretch">
+                        <af:decorativeBox id="db3" theme="light">
+                            <f:facet name="center">
+                                <af:panelGridLayout id="pgl2">
+                                    <af:gridRow marginTop="5px" height="100%" marginBottom="5px" id="gr4">
+                                        <af:gridCell marginStart="5px" width="40%" id="gc4">
+                                            <af:link text="Main-BTF" action="#{viewScope.RegionsBean.mainBTF}" id="l1"/>
+                                            <af:link text="TicketBooking-BTF"
+                                                     action="#{viewScope.RegionsBean.ticketBookingBTF}" id="l2"/>
+                                            <af:link text="UserProfile-BTF"
+                                                     action="#{viewScope.RegionsBean.userProfileBTF}" id="l3"/>
+                                        </af:gridCell>
+                                        <af:gridCell marginStart="5px" width="30%" id="gc5"/>
+                                        <af:gridCell marginStart="5px" width="30%" marginEnd="5px" id="gc6"
+                                                     halign="end">
+                                            <af:panelGroupLayout id="pgl3" layout="horizontal">
+                                                <af:button text="Home" id="b1" icon="#{resource['images:home.png']}"
+                                                           type="radio" selected="true"
+                                                           action="#{viewScope.RegionsBean.mainBTF}"/>
+                                                <af:button text="User Profile" id="b2"
+                                                           icon="#{resource['images:edit.gif']}" type="radio"
+                                                           action="#{viewScope.RegionsBean.userProfileBTF}"/>
+                                                <af:button text="Admin Panel" id="b3"
+                                                           icon="#{resource['images:envelope.png']}" type="radio"
+                                                           action="#{viewScope.RegionsBean.ticketBookingBTF}"
+                                                           rendered="#{LoginBean.user.roleName == 'ADMIN'}"/>
+                                                <af:button text="EN" id="b4"
+                                                           action="#{LocaleBean.changeLocaleEnglish}"/>
+                                                <af:button text="عربي" id="b5"
+                                                           action="#{LocaleBean.changeLocaleArabic}"/>
+                                                <af:menuBar id="mb1">
+                                                    <af:menu id="m1" text="#{LoginBean.user.userFullName}">
+                                                        <af:commandMenuItem text="Logout" id="cmi1" action="Logout"/>
+                                                    </af:menu>
+                                                </af:menuBar>
+                                            </af:panelGroupLayout>
+                                        </af:gridCell>
+                                    </af:gridRow>
+                                </af:panelGridLayout>
+                            </f:facet>
+                        </af:decorativeBox>
+                    </af:gridCell>
+                </af:gridRow>
+                <af:gridRow height="100%" id="gr2">
+                    <af:gridCell width="100%" halign="stretch" valign="stretch" id="gc1">
+                        <af:decorativeBox theme="dark" id="db1">
+                            <f:facet name="center">
+                                <af:decorativeBox theme="medium" id="db2">
+                                    <f:facet name="center">
+                                        <!-- Content -->
+                                        <af:region value="#{bindings.dynamicRegion1.regionModel}" id="r1"
+                                                   partialTriggers="::l1 ::l2 ::l3"/>
+                                    </f:facet>
+                                </af:decorativeBox>
+                            </f:facet>
+                        </af:decorativeBox>
+                    </af:gridCell>
+                </af:gridRow>
+            </af:panelGridLayout>
+        </af:form>
+    </af:document>
+</f:view>
